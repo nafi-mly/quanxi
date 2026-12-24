@@ -52,21 +52,32 @@ REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> 
 - **Visibility:** source visible immediately (no sealing). The user's commitment: do not
   copy-paste; read, understand, rewrite. If the user is stuck, they may read it — then
   explain and rewrite.
-- **Exercises:** `exercises/M<n>/` (tracked on `main`): README + puzzle files with
-  `todo!()` holes, inline hints, and tests. The user's answers go on the `exercises`
-  branch under `exercises/M<n>/solutions/` (local throwaway work stays in `scratch/`).
+- **Exercises:** on the `exercises` branch, `exercises/M<n>/`: README + puzzle files
+  with `todo!()` holes, inline hints, and tests, plus the user's answers under
+  `exercises/M<n>/solutions/` (local throwaway work stays in `scratch/`).
 - **Order:** reference first -> diagnosis -> reading/exercises -> quiz -> own build.
 
 ## Branches
 
-| Branch | Holds | Who writes | Merges |
-|--------|-------|-----------|--------|
-| `main` | Verified slices only, demoable at every point | User, via merge at gate | — |
-| `dev` | Reusable current-milestone development: user's slice, experiments, broken states | User | `--no-ff` into `main` after VERIFY passes; keep reusing from updated `main` |
-| `references` | AI reference implementations under `references/M<n>/` | AI | Never merged |
-| `exercises` | User's exercise answers under `exercises/M<n>/solutions/` | User | Never merged (templates stay on `main`) |
+| Branch | Holds | Who writes | Lifecycle |
+|--------|-------|-----------|-----------|
+| `main` | Public product only: onboarding `README.md`, `crates/`, `apps/`, `LICENSE`, stable docs (`AGENTS.md`, `docs/DESIGN.md`, `docs/LEARNING.md`, `docs/journal/`). No `PROGRESS.md`, no exercises, no experiments. | User, by merging `dev` at the VERIFY gate (plus README/docs upkeep) | Permanent |
+| `dev` | Full live state: current milestone code, experiments, `docs/PROGRESS.md` | User (AI assists/reviews) | After gate merge, reset to `main` and reuse for next milestone |
+| `references` | Only `references/M<n>/` (tested reference + expected output) on top of current `main` | AI | Recreated from `main` at each milestone start; never merged |
+| `exercises` | Only `exercises/M<n>/` (puzzle specs + user's answers under `solutions/`) on top of current `main` | User (specs by AI) | Recreated from `main` at each milestone start; never merged |
 
-`scratch/` stays local (gitignored) for throwaway work.
+Sync rules:
+- `main` only advances by merging `dev` at VERIFY (or README/doc upkeep). AI never
+  commits directly to `main`.
+- `dev` is reset to `main` after each merge, then used for the next milestone.
+- `references` and `exercises` are rebuilt from the new `main` before each milestone,
+  so their diff against `main` contains only their own folder. Never carry stale docs
+  or old code across.
+- `scratch/` stays local (gitignored) for throwaway work.
+
+Where state lives: **`docs/PROGRESS.md` exists only on `dev`**. Exercises (specs and
+answers) live only on `exercises`. If you are on `main`, read state with
+`git show dev:docs/PROGRESS.md` and check out `dev` to work.
 
 ## Phase contract
 
@@ -84,12 +95,14 @@ REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> 
 
 ## Maintaining these docs (fresh-session contract)
 
-Any AI joining reads, in order: `AGENTS.md` -> `docs/DESIGN.md` ->
+Any AI joining checks out `dev` (or reads `git show dev:docs/PROGRESS.md` if only
+`main` is checked out) and reads, in order: `AGENTS.md` -> `docs/DESIGN.md` ->
 `docs/LEARNING.md` -> `docs/PROGRESS.md`, then states the current milestone, phase, and
-next action before doing anything else.
+next action before doing anything else. Work and doc-state commits happen on `dev`;
+`main` is updated only by merging `dev` at the VERIFY gate.
 
-- **`docs/PROGRESS.md` is updated on every phase change.** Never leave it stale. If an
-  update is skipped, say so.
+- **`docs/PROGRESS.md` (on `dev`) is updated on every phase change.** Never leave it
+  stale. If an update is skipped, say so.
 - **AI may append to `docs/PROGRESS.md`** (phase, readings, exercises, quiz, build notes,
   measurements, what clicked/confused, next action).
 - **AI may amend `docs/LEARNING.md`** when reality diverges (gate unclear, slice needs
@@ -98,9 +111,9 @@ next action before doing anything else.
   to its Decision log.
 - **`AGENTS.md` rules change only on explicit user request.**
 - Never mark a milestone `DONE` without passing its gate with evidence (tests/numbers).
-- Keep `main` as the user's own verified implementation. Reference solutions stay on
-  the `references` branch; milestone development happens on `dev` and merges at the
-  gate; exercise answers go on `exercises`.
+- Keep `main` clean: the user's own verified implementation only. Reference solutions
+  stay on `references`; development + progress state on `dev`; specs + answers on
+  `exercises`.
 
 ## Vertical slice map
 
