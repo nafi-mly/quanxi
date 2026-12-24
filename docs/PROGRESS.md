@@ -9,6 +9,8 @@ docs). New sessions start here.
 - **Phase:** GRILL (reference + expected output ready to run)
 - **Next action:** run the M0 reference, look at expected output, then answer the 4-6
   diagnosis (GRILL) questions; then reading + fill-in exercises.
+- **Branches:** `main` (verified), `m0` (M0 development, start here), `references`
+  (AI references), `exercises` (your drill answers).
 
 ## Milestones
 
@@ -35,6 +37,7 @@ docs). New sessions start here.
 - [ ] READING:
 - [ ] EXERCISES: old generic templates in `exercises/M0/` to be replaced by
   fill-in-the-blank puzzles derived from `references/M0/gguf_ref.rs` after GRILL.
+  Answers go on `exercises` branch (`exercises/M0/solutions/`).
 - [ ] QUIZ:
 - [ ] BUILD:
 - [ ] VERIFY:

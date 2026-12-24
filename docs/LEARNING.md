@@ -52,10 +52,21 @@ REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> 
 - **Visibility:** source visible immediately (no sealing). The user's commitment: do not
   copy-paste; read, understand, rewrite. If the user is stuck, they may read it — then
   explain and rewrite.
-- **Exercises:** `exercises/M<n>/` (tracked): README + puzzle files with `todo!()` holes,
-  inline hints, and tests. The user fills answers in `scratch/M<n>/` by copying from
-  `exercises/M<n>/`.
+- **Exercises:** `exercises/M<n>/` (tracked on `main`): README + puzzle files with
+  `todo!()` holes, inline hints, and tests. The user's answers go on the `exercises`
+  branch under `exercises/M<n>/solutions/` (local throwaway work stays in `scratch/`).
 - **Order:** reference first -> diagnosis -> reading/exercises -> quiz -> own build.
+
+## Branches
+
+| Branch | Holds | Who writes | Merges |
+|--------|-------|-----------|--------|
+| `main` | Verified slices only, demoable at every point | User, via merge at gate | — |
+| `m<n>` | Current milestone development: user's slice, experiments, broken states | User | `--no-ff` into `main` after VERIFY passes, then continue from `main` |
+| `references` | AI reference implementations under `references/M<n>/` | AI | Never merged |
+| `exercises` | User's exercise answers under `exercises/M<n>/solutions/` | User | Never merged (templates stay on `main`) |
+
+`scratch/` stays local (gitignored) for throwaway work.
 
 ## Phase contract
 
@@ -64,7 +75,7 @@ REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> 
 | REFERENCE | Write + test minimal slice in `references/M<n>/` (references branch), save expected output | — | It builds and runs on the real model | Record branch/path + command |
 | RUN/EXPECT | Point user at command + expected output | Run, look | User saw real result | Record what was shown |
 | GRILL | Ask 4–6 mental-model/reasoning questions (no trivia) | Answer honestly, guess allowed | Gaps identified | Record gaps |
-| READING + EXERCISES | Assign exact readings + puzzle exercises with hints | Step away, read, fill exercises in `scratch/` | User returns | Record readings + exercises |
+| READING + EXERCISES | Assign exact readings + puzzle exercises with hints | Step away, read, answer exercises on `exercises` branch | User returns | Record readings + exercises |
 | QUIZ | Closed-book questions, evaluate | Answer without notes | Basics solid (or re-read) | Record quiz result |
 | BUILD | Review, hint, question; never edit `crates/`/`apps/` | Write slice in own words | Slice implemented | Record what was built, problems |
 | VERIFY | Check tests/measurements, run parity | Run tests/benchmarks | Gate passes | Record numbers |
@@ -87,8 +98,9 @@ next action before doing anything else.
   to its Decision log.
 - **`AGENTS.md` rules change only on explicit user request.**
 - Never mark a milestone `DONE` without passing its gate with evidence (tests/numbers).
-- Keep `main` as the user's own implementation. Reference solutions stay on the
-  `references` branch; exercise answers stay in `scratch/` (gitignored).
+- Keep `main` as the user's own verified implementation. Reference solutions stay on
+  the `references` branch; milestone development happens on `m<n>` and merges at the
+  gate; exercise answers go on `exercises`.
 
 ## Vertical slice map
 
