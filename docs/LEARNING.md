@@ -10,9 +10,10 @@ stays consistent across days, tools, and AI assistants. Software structure follo
 GRILL  ->  READING + EXERCISES  ->  STEP AWAY  ->  QUIZ  ->  BUILD  ->  VERIFY  ->  WRITE-UP  ->  DONE
 ```
 
-1. **GRILL** — AI probes what you already know about the milestone's concepts
-   (mental-model questions, shape tracing, "what happens if..."). Honest answers only;
-   gaps are the point.
+1. **GRILL** — AI probes your *working mental model*: what happens, why a design is
+   that way, what breaks if X is wrong, trace a value/shape. Reasoning questions, not
+   field-name/constant trivia — those are learned from the reading and checked at QUIZ.
+   Guessing and "no idea" are expected; gaps decide what to read.
 2. **READING + EXERCISES** — based on gaps, AI assigns a short reading list (specific
    chapters/sections from the books below plus 1-2 web references, each with a one-line
    goal) **and** small code exercises for the Rust/syntax/API muscle memory the slice
@@ -52,7 +53,7 @@ exercise track alongside the books:
 
 | Phase | AI does | User does | Exit when | `PROGRESS.md` update |
 |-------|---------|-----------|-----------|----------------------|
-| GRILL | Ask 5-10 targeted questions, no theory dump | Answer honestly | Gaps identified | Record gaps |
+| GRILL | Ask 4-6 mental-model/reasoning questions (no trivia, no theory dump) | Answer honestly, guess allowed | Gaps identified | Record gaps |
 | READING + EXERCISES | Assign chapters/articles + exercises, one-line goals | Step away and read/write | User returns | Record readings + exercises assigned |
 | QUIZ | Ask closed-book questions, evaluate | Answer without notes | Basics solid (or re-read) | Record quiz questions/result |
 | BUILD | Review, hint, question; never edit `crates/`/`apps/` | Write the slice | Slice implemented | Record what was built, problems |

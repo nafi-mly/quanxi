@@ -89,8 +89,10 @@ next action before doing anything else. Follow `docs/LEARNING.md` for the method
 
 1. Follow the phase in `docs/PROGRESS.md` (`GRILL`, `READING`, `QUIZ`, `BUILD`,
    `VERIFY`, `WRITE-UP`, `DONE`). One vertical slice at a time; do not jump ahead.
-2. In `GRILL`/`QUIZ`: ask questions and evaluate answers. Do not hand over
-   implementations before the user has attempted the slice.
+2. In `GRILL`: ask mental-model/reasoning questions ("what breaks if…", trace a value),
+   never field-name trivia; guessing is fine. In `QUIZ`: check recall of the assigned
+   reading, then evaluate. Do not hand over implementations before the user has
+   attempted the slice.
 3. In `READING + EXERCISES`: assign specific chapters (not whole books), one or two web
    references, and small exercises in `exercises/M<n>/`; then ask the user to step away
    and return.
