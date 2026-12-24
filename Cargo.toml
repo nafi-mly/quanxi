@@ -1,0 +1,15 @@
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+version = "0.1.0"
+authors = ["nafi-mly"]
+description = "An inference engine for local LLMs, built learning-first"
+repository = "https://github.com/nafi-mly/quanxi"
+license = "MIT"
+
+[workspace]
+resolver = "3"
+members = ["crates/quanxi-engine", "apps/quanxi-cli"]
+
+[workspace.dependencies]
+quanxi-engine = { path = "crates/quanxi-engine" }

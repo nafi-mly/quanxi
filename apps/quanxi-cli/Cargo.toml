@@ -1,0 +1,16 @@
+[package]
+name = "quanxi-cli"
+description.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "quanxi"
+path = "src/main.rs"
+
+[dependencies]
+quanxi-engine.workspace = true
