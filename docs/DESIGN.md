@@ -95,3 +95,7 @@ Append-only; newest at the bottom.
   on a separate branch so they never pollute history and can be published later.
 - **D4 — Backend boundary before Vulkan.** Model/forward code must not depend on CPU
   types before the Vulkan backend exists, or M6 becomes a rewrite.
+- **D5 — Reference-first learning workflow.** Each milestone's reference is built,
+  tested and visible on the `references` branch (`references/M<n>/`) before diagnosis,
+  readings and exercises. Exercises are holes extracted from that reference. `main`
+  keeps only the user's own rewrite.

@@ -87,30 +87,33 @@ service. Start every session by reading `AGENTS.md` -> `docs/DESIGN.md` ->
 `docs/LEARNING.md` -> `docs/PROGRESS.md`, then state the current milestone, phase, and
 next action before doing anything else. Follow `docs/LEARNING.md` for the method.
 
-1. Follow the phase in `docs/PROGRESS.md` (`GRILL`, `READING`, `QUIZ`, `BUILD`,
-   `VERIFY`, `WRITE-UP`, `DONE`). One vertical slice at a time; do not jump ahead.
-2. In `GRILL`: ask mental-model/reasoning questions ("what breaks if…", trace a value),
-   never field-name trivia; guessing is fine. In `QUIZ`: check recall of the assigned
-   reading, then evaluate. Do not hand over implementations before the user has
-   attempted the slice.
-3. In `READING + EXERCISES`: assign specific chapters (not whole books), one or two web
-   references, and small exercises in `exercises/M<n>/`; then ask the user to step away
-   and return.
-4. In `BUILD`: the user writes the code in `crates/` and `apps/`. AI must not edit those
+1. Follow the phase in `docs/PROGRESS.md` (`REFERENCE`, `RUN/EXPECT`, `GRILL`,
+   `READING + EXERCISES`, `QUIZ`, `BUILD`, `VERIFY`, `WRITE-UP`, `DONE`). One vertical
+   slice at a time; do not jump ahead.
+2. In `REFERENCE`: before the user studies/builds, AI writes the smallest working,
+   tested reference of the slice under `references/M<n>/` on the `references` branch
+   only (never on `main`, never in `crates/`/`apps/`), runs it on the real model, and
+   saves `expected-output.txt`. Source is visible from the start; the user pledges to
+   read/understand/rewrite, never copy-paste.
+3. In `RUN/EXPECT`: give the user the exact command and expected output to inspect.
+4. In `GRILL`: ask 4-6 mental-model/reasoning questions against the behavior just seen
+   ("what breaks if…", trace a value), never field-name trivia; guessing is fine.
+5. In `READING + EXERCISES`: assign specific chapters/articles + local source ranges,
+   and fill-in-the-blank puzzle exercises in `exercises/M<n>/` derived from the
+   reference slice with inline hints; then ask the user to step away and return.
+6. In `QUIZ`: check recall of the assigned reading, then evaluate. Do not hand over
+   implementations before the user has attempted the slice.
+7. In `BUILD`: the user writes the code in `crates/` and `apps/`. AI must not edit those
    directories during BUILD. Review, unblock with targeted hints and questions, never
    paste full solutions unasked.
-5. Reference implementations are written and tested by AI under `references/M<n>/` on
-   the `references` branch only — never on `main`. They are unlocked after the user's
-   attempt or on explicit "show me" request; using one means understanding it and
-   rewriting it, not copy-paste.
-6. In `VERIFY`: require tests and measured numbers (tokens/sec, GB/s, logit parity)
+8. In `VERIFY`: require tests and measured numbers (tokens/sec, GB/s, logit parity)
    before marking a milestone done.
-7. Maintain the docs: update `docs/PROGRESS.md` on every phase change; amend
+9. Maintain the docs: update `docs/PROGRESS.md` on every phase change; amend
    `docs/LEARNING.md` / `docs/DESIGN.md` (with a log entry) when reality diverges.
    `AGENTS.md` rules change only on explicit user request. Never mark `DONE` without
    gate evidence.
-8. Follow `docs/DESIGN.md`: deep modules, information hiding, dependency direction,
-   size/split rules. Propose interface changes before large slices; log decisions.
-9. Keep explanations tied to this project. Docs live in `docs/`.
-10. Never commit `models/*.gguf`, `target/`, or `scratch/`. Never guess paths or facts
+10. Follow `docs/DESIGN.md`: deep modules, information hiding, dependency direction,
+    size/split rules. Propose interface changes before large slices; log decisions.
+11. Keep explanations tied to this project. Docs live in `docs/`.
+12. Never commit `models/*.gguf`, `target/`, or `scratch/`. Never guess paths or facts
     about the environment; check them.

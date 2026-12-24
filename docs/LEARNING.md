@@ -4,62 +4,72 @@ How work proceeds in `quanxi`. Any session (human + AI) follows this so the proj
 stays consistent across days, tools, and AI assistants. Software structure follows
 `docs/DESIGN.md`.
 
-## The loop (per milestone)
+## The loop (per milestone, reference-first)
 
 ```
-GRILL  ->  READING + EXERCISES  ->  STEP AWAY  ->  QUIZ  ->  BUILD  ->  VERIFY  ->  WRITE-UP  ->  DONE
+REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> BUILD -> VERIFY -> WRITE-UP -> DONE
 ```
 
-1. **GRILL** — AI probes your *working mental model*: what happens, why a design is
-   that way, what breaks if X is wrong, trace a value/shape. Reasoning questions, not
-   field-name/constant trivia — those are learned from the reading and checked at QUIZ.
-   Guessing and "no idea" are expected; gaps decide what to read.
-2. **READING + EXERCISES** — based on gaps, AI assigns a short reading list (specific
-   chapters/sections from the books below plus 1-2 web references, each with a one-line
-   goal) **and** small code exercises for the Rust/syntax/API muscle memory the slice
-   needs. Both are added to `docs/PROGRESS.md`.
-3. **STEP AWAY** — you read, think, and write the exercise answers yourself for minutes
-   or days, no AI help needed. This is a normal, expected phase.
-4. **QUIZ** — AI asks closed-book questions on the reading/exercises before any code.
-   A failed quiz just means re-read the section, do another exercise, or ask for a
-   different explanation. Don't build the slice until the basics are solid.
-5. **BUILD** — you write the slice in `crates/` or `apps/`. AI reviews code, asks
-   guiding questions, points at the failing line/concept. AI never edits `crates/` or
-   `apps/` during BUILD, and does not paste full solutions unless you explicitly ask.
-6. **VERIFY** — run tests and measure real numbers (logit parity, tokens/sec, bandwidth).
-   The milestone-specific gate must pass.
-7. **WRITE-UP** — short note in `docs/journal/M<n>.md` in your own words: what this slice
-   does, how it works, what was measured. This is material for videos/blog posts later.
-8. **DONE** — update `docs/PROGRESS.md`, commit, move to the next slice.
+1. **REFERENCE** — before the user studies or builds a slice, the AI writes the
+   smallest working, tested reference of that milestone under `references/M<n>/` on the
+   `references` branch (never on `main` / `crates/` / `apps/`). It runs against the real
+   model and saves the expected output (`references/M<n>/expected-output.txt`). Source
+   is visible from the start; the user pledges not to copy-paste, only to read,
+   understand, then rewrite in their own words.
+2. **RUN / EXPECT** — the AI gives the user the exact command + expected output to run
+   and inspect. This anchors what "done" looks like before any theory.
+3. **GRILL** — the AI diagnoses the user's *working mental model* against the behavior
+   they just saw: what happens, why, what breaks if X, trace a value/shape. Reasoning
+   questions only, no field-name/constant trivia; guessing and "no idea" are fine.
+   Gaps decide the reading list.
+4. **READING + EXERCISES** — AI assigns targeted reading (specific chapters/sections
+   from books, 1–2 web references, and relevant local source like `llama.cpp`/`uzu`)
+   plus small fill-in-the-blank puzzles in `exercises/M<n>/`. Exercises are extracted
+   from the reference slice and directly assemble the pieces the milestone needs, with
+   inline hints (what to search, which concept to recall). Added to `PROGRESS.md`.
+5. **STEP AWAY** — user reads and does exercises in `scratch/M<n>/` (gitignored) for
+   minutes or days, no AI help. Normal and expected.
+6. **QUIZ** — AI asks closed-book questions on the reading/exercises before real code.
+   Failed quiz = re-read the specific section / another exercise / different
+   explanation, not a grade.
+7. **BUILD** — user writes the slice for real in `crates/`/`apps/`. AI reviews, hints,
+   points at the failing line; never edits those dirs during BUILD or pastes solutions
+   unless explicitly asked.
+8. **VERIFY** — tests pass and real numbers are measured (logit parity, tokens/sec,
+   bandwidth). Milestone gate must pass.
+9. **WRITE-UP** — user writes `docs/journal/M<n>.md` in their own words: what it does,
+   how, measured results. Content for videos/blog posts later.
+10. **DONE** — update `PROGRESS.md`, commit, next slice.
 
-## Code exercises & reference solutions
+## Reference implementations & exercises
 
-The user is building Rust/systems muscle memory, so each milestone has a small
-exercise track alongside the books:
-
-- **Exercises** live in `exercises/M<n>/` (tracked): a `README.md` with 2-4 tiny tasks
-  and a runnable check (`cargo test`/`rustc --test` or a shell check). They target the
-  exact Rust features the milestone needs (M0: `Cursor`/byte reads, `u32`/`i32`
-  endianness, enums, `Result`/`?`, small structs). The user writes answers in
-  `scratch/` (gitignored) and the AI reviews them like any other code.
-- **Reference implementations** live on the `references` branch under `references/M<n>/`.
-  The AI may write them there and verify they build/test — outside `main` so history
-  stays the user's own work.
-- **Order:** attempt first. A reference is unlocked after the user's attempt, or earlier
-  if the user explicitly says "I'm stuck, show me". Using the reference means reading it,
-  understanding it, then writing the real version in your own words — not copy-paste.
+- **Where:** `references/M<n>/` on the `references` branch only; never `main`. The AI may
+  edit/write there. `main` contains only the user-written implementation in `crates/`
+  and `apps/`.
+- **What:** minimal, idiomatic to our design docs, builds and runs standalone or against
+  the engine workspace, tests plus `expected-output.txt`. Small enough to read in one
+  sitting.
+- **Visibility:** source visible immediately (no sealing). The user's commitment: do not
+  copy-paste; read, understand, rewrite. If the user is stuck, they may read it — then
+  explain and rewrite.
+- **Exercises:** `exercises/M<n>/` (tracked): README + puzzle files with `todo!()` holes,
+  inline hints, and tests. The user fills answers in `scratch/M<n>/` by copying from
+  `exercises/M<n>/`.
+- **Order:** reference first -> diagnosis -> reading/exercises -> quiz -> own build.
 
 ## Phase contract
 
 | Phase | AI does | User does | Exit when | `PROGRESS.md` update |
 |-------|---------|-----------|-----------|----------------------|
-| GRILL | Ask 4-6 mental-model/reasoning questions (no trivia, no theory dump) | Answer honestly, guess allowed | Gaps identified | Record gaps |
-| READING + EXERCISES | Assign chapters/articles + exercises, one-line goals | Step away and read/write | User returns | Record readings + exercises assigned |
-| QUIZ | Ask closed-book questions, evaluate | Answer without notes | Basics solid (or re-read) | Record quiz questions/result |
-| BUILD | Review, hint, question; never edit `crates/`/`apps/` | Write the slice | Slice implemented | Record what was built, problems |
+| REFERENCE | Write + test minimal slice in `references/M<n>/` (references branch), save expected output | — | It builds and runs on the real model | Record branch/path + command |
+| RUN/EXPECT | Point user at command + expected output | Run, look | User saw real result | Record what was shown |
+| GRILL | Ask 4–6 mental-model/reasoning questions (no trivia) | Answer honestly, guess allowed | Gaps identified | Record gaps |
+| READING + EXERCISES | Assign exact readings + puzzle exercises with hints | Step away, read, fill exercises in `scratch/` | User returns | Record readings + exercises |
+| QUIZ | Closed-book questions, evaluate | Answer without notes | Basics solid (or re-read) | Record quiz result |
+| BUILD | Review, hint, question; never edit `crates/`/`apps/` | Write slice in own words | Slice implemented | Record what was built, problems |
 | VERIFY | Check tests/measurements, run parity | Run tests/benchmarks | Gate passes | Record numbers |
 | WRITE-UP | Review note for accuracy | Write `docs/journal/M<n>.md` | Note exists | Link note |
-| DONE | Confirm gate + commit | Commit | All checked | Mark milestone done, set next |
+| DONE | Confirm gate + commit | Commit | All checked | Mark milestone done, next |
 
 ## Maintaining these docs (fresh-session contract)
 
@@ -77,8 +87,8 @@ next action before doing anything else.
   to its Decision log.
 - **`AGENTS.md` rules change only on explicit user request.**
 - Never mark a milestone `DONE` without passing its gate with evidence (tests/numbers).
-- Keep `main` as the user's own implementation. Reference solutions go to the
-  `references` branch; scratch exercise answers stay in `scratch/` (gitignored).
+- Keep `main` as the user's own implementation. Reference solutions stay on the
+  `references` branch; exercise answers stay in `scratch/` (gitignored).
 
 ## Vertical slice map
 
@@ -86,7 +96,7 @@ Each milestone is a thin slice through every layer, not "theory for a month firs
 
 | # | Slice | End state | Gate |
 |---|-------|-----------|------|
-| M0 | Scaffold + GGUF parse | CLI prints metadata and tensor directory for the Qwen2.5 model | Correct shapes/quant types match expected Qwen2.5-Coder-1.5B layout |
+| M0 | GGUF parse | CLI prints header, metadata summary, tensor directory for the Qwen2.5 model | Parsed fields + tensor names/shapes/types/offsets match expected Qwen2.5-Coder-1.5B Q8_0 layout |
 | M1 | Quant blocks + dequant | Q8_0 blocks decode to f32 correctly | Dequantized values match reference/known checks within tolerance |
 | M2 | Tokenizer | Text -> token ids -> text roundtrip from GGUF vocab/merges | Tokenization matches llama.cpp on fixed prompts |
 | M3 | One-token forward | Prompt -> logits; argmax matches reference | Greedy next-token argmax matches llama.cpp on 3 prompts |
@@ -120,5 +130,5 @@ Web/local references used along the way:
 - `~/nafi-vault/1-projects/open-source/llama2.c` (`run.c`) — minimal forward pass.
 - `~/nafi-vault/1-projects/open-source/llama.cpp` — GGUF reference + parity target.
 - `~/nafi-vault/1-projects/open-source/uzu` — architecture reference (see `AGENTS.md`).
-- GGUF spec (ggml-org/ggml docs), Qwen2.5 config/model card, Karpathy "Let's build GPT"
-  and `llm.c`, Vulkan compute tutorials, Khronos Vulkan spec, Slang docs.
+- GGUF spec (ggml-org/ggml docs/gguf.md), Qwen2.5 config/model card, Karpathy "Let's
+  build GPT" and `llm.c`, Vulkan compute tutorials, Khronos Vulkan spec, Slang docs.
