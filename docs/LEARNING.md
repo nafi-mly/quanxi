@@ -62,7 +62,7 @@ REFERENCE -> RUN/EXPECT -> GRILL -> READING + EXERCISES -> STEP AWAY -> QUIZ -> 
 | Branch | Holds | Who writes | Merges |
 |--------|-------|-----------|--------|
 | `main` | Verified slices only, demoable at every point | User, via merge at gate | — |
-| `m<n>` | Current milestone development: user's slice, experiments, broken states | User | `--no-ff` into `main` after VERIFY passes, then continue from `main` |
+| `dev` | Reusable current-milestone development: user's slice, experiments, broken states | User | `--no-ff` into `main` after VERIFY passes; keep reusing from updated `main` |
 | `references` | AI reference implementations under `references/M<n>/` | AI | Never merged |
 | `exercises` | User's exercise answers under `exercises/M<n>/solutions/` | User | Never merged (templates stay on `main`) |
 
@@ -99,7 +99,7 @@ next action before doing anything else.
 - **`AGENTS.md` rules change only on explicit user request.**
 - Never mark a milestone `DONE` without passing its gate with evidence (tests/numbers).
 - Keep `main` as the user's own verified implementation. Reference solutions stay on
-  the `references` branch; milestone development happens on `m<n>` and merges at the
+  the `references` branch; milestone development happens on `dev` and merges at the
   gate; exercise answers go on `exercises`.
 
 ## Vertical slice map

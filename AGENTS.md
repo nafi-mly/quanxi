@@ -118,7 +118,8 @@ next action before doing anything else. Follow `docs/LEARNING.md` for the method
 12. Never commit `models/*.gguf`, `target/`, or `scratch/`. Never guess paths or facts
     about the environment; check them.
 
-13. Branch workflow (see `docs/LEARNING.md`): `main` = verified slices only; `m<n>` =
-    user's current development/experiments, merged into `main` at the VERIFY gate;
+13. Branch workflow (see `docs/LEARNING.md`): `main` = verified slices only; `dev` =
+    reusable development branch for the current milestone/experiments, merged into `main`
+    at the VERIFY gate;
     `references` = AI reference implementations; `exercises` = user's exercise answers.
     AI reference code never lands on `main`.

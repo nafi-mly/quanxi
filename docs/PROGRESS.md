@@ -9,8 +9,8 @@ docs). New sessions start here.
 - **Phase:** GRILL (reference + expected output ready to run)
 - **Next action:** run the M0 reference, look at expected output, then answer the 4-6
   diagnosis (GRILL) questions; then reading + fill-in exercises.
-- **Branches:** `main` (verified), `m0` (M0 development, start here), `references`
-  (AI references), `exercises` (your drill answers).
+- **Branches:** `main` (verified), `dev` (current milestone development, start here),
+  `references` (AI references), `exercises` (your drill answers).
 
 ## Milestones
 

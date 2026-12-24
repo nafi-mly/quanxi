@@ -99,6 +99,6 @@ Append-only; newest at the bottom.
   tested and visible on the `references` branch (`references/M<n>/`) before diagnosis,
   readings and exercises. Exercises are holes extracted from that reference. `main`
   keeps only the user's own rewrite.
-- **D6 — Branch workflow.** `main` (verified slices), `m<n>` (current development,
-  merged at VERIFY), `references` (AI references, never merged), `exercises` (user's
+- **D6 — Branch workflow.** `main` (verified slices), `dev` (reusable current-milestone
+  development, merged at VERIFY), `references` (AI references, never merged), `exercises` (user's
   drill answers, never merged).
