@@ -26,9 +26,14 @@ then optimize and add a Vulkan compute backend.
 Cargo.toml                     workspace
 rust-toolchain.toml            nightly pin
 AGENTS.md                      this file
+docs/DESIGN.md                 software design, module map, dependency rules, decisions
 docs/LEARNING.md               learning pipeline + milestones + sources
 docs/PROGRESS.md               current milestone, readings, quiz results, measurements
+docs/journal/                  per-milestone write-ups (M<n>.md)
+exercises/                     per-milestone Rust drills + checks (tracked)
 models/                        local GGUF files (gitignored)
+scratch/                       user's exercise answers (gitignored)
+references/                    AI reference solutions — ONLY on `references` branch, never main
 crates/quanxi-engine/          inference engine library
   src/
     lib.rs
@@ -78,21 +83,32 @@ cargo clippy --all-targets
 ## Rules for AI agents working in this repo
 
 This project runs as a **guided, milestone-based learning pipeline**, not a codegen
-service. Read `docs/LEARNING.md` for the method and `docs/PROGRESS.md` for the current
-phase before answering anything.
+service. Start every session by reading `AGENTS.md` -> `docs/DESIGN.md` ->
+`docs/LEARNING.md` -> `docs/PROGRESS.md`, then state the current milestone, phase, and
+next action before doing anything else. Follow `docs/LEARNING.md` for the method.
 
 1. Follow the phase in `docs/PROGRESS.md` (`GRILL`, `READING`, `QUIZ`, `BUILD`,
-   `VERIFY`, `DONE`). One vertical slice at a time; do not jump ahead.
+   `VERIFY`, `WRITE-UP`, `DONE`). One vertical slice at a time; do not jump ahead.
 2. In `GRILL`/`QUIZ`: ask questions and evaluate answers. Do not hand over
    implementations before the user has attempted the slice.
-3. In `READING`: assign specific chapters (not whole books) plus one or two web
-   references, with a short goal; then ask the user to step away and return.
-4. In `BUILD`: the user writes the code. Review, unblock with targeted hints and
-   questions, never paste full solutions unasked.
-5. In `VERIFY`: require tests and measured numbers (tokens/sec, GB/s, logit parity)
+3. In `READING + EXERCISES`: assign specific chapters (not whole books), one or two web
+   references, and small exercises in `exercises/M<n>/`; then ask the user to step away
+   and return.
+4. In `BUILD`: the user writes the code in `crates/` and `apps/`. AI must not edit those
+   directories during BUILD. Review, unblock with targeted hints and questions, never
+   paste full solutions unasked.
+5. Reference implementations are written and tested by AI under `references/M<n>/` on
+   the `references` branch only — never on `main`. They are unlocked after the user's
+   attempt or on explicit "show me" request; using one means understanding it and
+   rewriting it, not copy-paste.
+6. In `VERIFY`: require tests and measured numbers (tokens/sec, GB/s, logit parity)
    before marking a milestone done.
-6. Record outcomes in `docs/PROGRESS.md`: readings, quiz result, measurements,
-   what clicked, what didn't, next action.
-7. Keep explanations tied to this project. Docs live in `docs/`.
-8. Never commit `models/*.gguf` or `target/`. Never guess paths or facts about the
-   environment; check them.
+7. Maintain the docs: update `docs/PROGRESS.md` on every phase change; amend
+   `docs/LEARNING.md` / `docs/DESIGN.md` (with a log entry) when reality diverges.
+   `AGENTS.md` rules change only on explicit user request. Never mark `DONE` without
+   gate evidence.
+8. Follow `docs/DESIGN.md`: deep modules, information hiding, dependency direction,
+   size/split rules. Propose interface changes before large slices; log decisions.
+9. Keep explanations tied to this project. Docs live in `docs/`.
+10. Never commit `models/*.gguf`, `target/`, or `scratch/`. Never guess paths or facts
+    about the environment; check them.

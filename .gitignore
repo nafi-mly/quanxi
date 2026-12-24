@@ -2,3 +2,5 @@
 models/*
 !models/.gitkeep
 *.log
+/scratch
+/references

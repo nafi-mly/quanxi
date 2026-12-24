@@ -1,12 +1,13 @@
 # Progress
 
-Update this file every phase change. New sessions start here.
+Update this file on **every phase change** (see `docs/LEARNING.md` -> Maintaining these
+docs). New sessions start here.
 
 ## Current
 
 - **Milestone:** M0 — Scaffold + GGUF parse
 - **Phase:** GRILL
-- **Next action:** answer M0 grill questions (GGUF mental model), receive reading list, step away, return for quiz.
+- **Next action:** answer M0 grill questions (GGUF mental model), receive reading list + exercises, step away, return for quiz.
 
 ## Milestones
 
@@ -23,9 +24,10 @@ Update this file every phase change. New sessions start here.
 ## Log
 
 ### M0 — Scaffold + GGUF parse
-- [x] Repo scaffolded, docs written
-- [ ] GRILL
-- [ ] PREREQS / READING:
+- [x] Repo scaffolded, docs written (`AGENTS.md`, `docs/DESIGN.md`, `docs/LEARNING.md`)
+- [ ] GRILL:
+- [ ] READING:
+- [ ] EXERCISES:
 - [ ] QUIZ:
 - [ ] BUILD:
 - [ ] VERIFY:
