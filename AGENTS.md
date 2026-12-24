@@ -28,12 +28,15 @@ rust-toolchain.toml            nightly pin
 AGENTS.md                      this file
 docs/DESIGN.md                 software design, module map, dependency rules, decisions
 docs/LEARNING.md               learning pipeline + milestones + sources
-docs/PROGRESS.md               current milestone, readings, quiz results, measurements
 docs/journal/                  per-milestone write-ups (M<n>.md)
-exercises/                     per-milestone Rust drills + checks (tracked)
 models/                        local GGUF files (gitignored)
-scratch/                       user's exercise answers (gitignored)
-references/                    AI reference solutions — ONLY on `references` branch, never main
+scratch/                       local throwaway work (gitignored)
+
+Branches (see `docs/LEARNING.md`):
+  main                         public product only: README, crates/, apps/, stable docs
+  dev                          live state + development; docs/PROGRESS.md lives here
+  references                   only references/M<n>/ (AI reference implementations)
+  exercises                    only exercises/M<n>/ (puzzle specs + user answers)
 crates/quanxi-engine/          inference engine library
   src/
     lib.rs
@@ -83,9 +86,10 @@ cargo clippy --all-targets
 ## Rules for AI agents working in this repo
 
 This project runs as a **guided, milestone-based learning pipeline**, not a codegen
-service. Start every session by reading `AGENTS.md` -> `docs/DESIGN.md` ->
-`docs/LEARNING.md` -> `docs/PROGRESS.md`, then state the current milestone, phase, and
-next action before doing anything else. Follow `docs/LEARNING.md` for the method.
+service. Start every session on `dev` (or read `git show dev:docs/PROGRESS.md`) by
+reading `AGENTS.md` -> `docs/DESIGN.md` -> `docs/LEARNING.md` -> `docs/PROGRESS.md`,
+then state the current milestone, phase, and next action before doing anything else.
+Follow `docs/LEARNING.md` for the method.
 
 1. Follow the phase in `docs/PROGRESS.md` (`REFERENCE`, `RUN/EXPECT`, `GRILL`,
    `READING + EXERCISES`, `QUIZ`, `BUILD`, `VERIFY`, `WRITE-UP`, `DONE`). One vertical
@@ -118,8 +122,14 @@ next action before doing anything else. Follow `docs/LEARNING.md` for the method
 12. Never commit `models/*.gguf`, `target/`, or `scratch/`. Never guess paths or facts
     about the environment; check them.
 
-13. Branch workflow (see `docs/LEARNING.md`): `main` = verified slices only; `dev` =
-    reusable development branch for the current milestone/experiments, merged into `main`
-    at the VERIFY gate;
-    `references` = AI reference implementations; `exercises` = user's exercise answers.
+13. Branch workflow (see `docs/LEARNING.md`):
+    - `main`: public product only (onboarding README, crates/, apps/, stable docs). No
+      `PROGRESS.md`, no exercises, no experiments. Updated only by the user merging
+      `dev` at VERIFY; AI never commits directly to `main`.
+    - `dev`: live state + development; `docs/PROGRESS.md` lives only here. Reset to
+      `main` after each gate merge and reused for the next milestone.
+    - `references`: recreated from `main` each milestone; holds only `references/M<n>/`;
+      never merged.
+    - `exercises`: recreated from `main` each milestone; holds only `exercises/M<n>/`
+      (specs + answers); never merged.
     AI reference code never lands on `main`.

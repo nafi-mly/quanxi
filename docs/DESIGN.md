@@ -99,6 +99,8 @@ Append-only; newest at the bottom.
   tested and visible on the `references` branch (`references/M<n>/`) before diagnosis,
   readings and exercises. Exercises are holes extracted from that reference. `main`
   keeps only the user's own rewrite.
-- **D6 — Branch workflow.** `main` (verified slices), `dev` (reusable current-milestone
-  development, merged at VERIFY), `references` (AI references, never merged), `exercises` (user's
-  drill answers, never merged).
+- **D6 — Branch workflow.** `main` is the public product: verified slices, onboarding
+  README, stable docs — no `PROGRESS.md`, no exercises, no experiments. `dev` holds live
+  state (`docs/PROGRESS.md`) + development and is reset to `main` after each gate merge.
+  `references` (`references/M<n>/`) and `exercises` (`exercises/M<n>/`) are recreated
+  from `main` each milestone and never merged. AI never commits directly to `main`.
