@@ -1,0 +1,377 @@
+file: models/qwen2.5-coder-1.5b-instruct-q8_0.gguf
+size: 1894532160 bytes
+magic: GGUF
+version: 3
+tensors: 339
+metadata: 26 entries
+data_offset: 5950528
+
+[metadata]
+general.architecture = "qwen2"
+general.type = "model"
+general.name = "Qwen2.5 Coder 1.5B Instruct GGUF"
+general.finetune = "Instruct-GGUF"
+general.basename = "Qwen2.5-Coder"
+general.size_label = "1.5B"
+qwen2.block_count = 28
+qwen2.context_length = 32768
+qwen2.embedding_length = 1536
+qwen2.feed_forward_length = 8960
+qwen2.attention.head_count = 12
+qwen2.attention.head_count_kv = 2
+qwen2.rope.freq_base = 1000000
+qwen2.attention.layer_norm_rms_epsilon = 0.000001
+general.file_type = 7
+tokenizer.ggml.model = "gpt2"
+tokenizer.ggml.pre = "qwen2"
+tokenizer.ggml.tokens = <array<string> count=151936>
+tokenizer.ggml.token_type = <array<i32> count=151936>
+tokenizer.ggml.merges = <array<string> count=151387>
+tokenizer.ggml.eos_token_id = 151645
+tokenizer.ggml.padding_token_id = 151643
+tokenizer.ggml.bos_token_id = 151643
+tokenizer.ggml.add_bos_token = false
+tokenizer.chat_template = <string len=2509 bytes>
+general.quantization_version = 2
+
+[tensors]
+idx  name                                           type    shape                    offset
+0    output.weight                                  Q8_0    [151936, 1536]           0
+1    token_embd.weight                              Q8_0    [151936, 1536]           247959552
+2    blk.0.attn_norm.weight                         F32     [1536]                   495919104
+3    blk.0.ffn_down.weight                          Q8_0    [1536, 8960]             495925248
+4    blk.0.ffn_gate.weight                          Q8_0    [8960, 1536]             510547968
+5    blk.0.ffn_up.weight                            Q8_0    [8960, 1536]             525170688
+6    blk.0.ffn_norm.weight                          F32     [1536]                   539793408
+7    blk.0.attn_k.bias                              F32     [256]                    539799552
+8    blk.0.attn_k.weight                            Q8_0    [256, 1536]              539800576
+9    blk.0.attn_output.weight                       Q8_0    [1536, 1536]             540218368
+10   blk.0.attn_q.bias                              F32     [1536]                   542725120
+11   blk.0.attn_q.weight                            Q8_0    [1536, 1536]             542731264
+12   blk.0.attn_v.bias                              F32     [256]                    545238016
+13   blk.0.attn_v.weight                            Q8_0    [256, 1536]              545239040
+14   blk.1.attn_norm.weight                         F32     [1536]                   545656832
+15   blk.1.ffn_down.weight                          Q8_0    [1536, 8960]             545662976
+16   blk.1.ffn_gate.weight                          Q8_0    [8960, 1536]             560285696
+17   blk.1.ffn_up.weight                            Q8_0    [8960, 1536]             574908416
+18   blk.1.ffn_norm.weight                          F32     [1536]                   589531136
+19   blk.1.attn_k.bias                              F32     [256]                    589537280
+20   blk.1.attn_k.weight                            Q8_0    [256, 1536]              589538304
+21   blk.1.attn_output.weight                       Q8_0    [1536, 1536]             589956096
+22   blk.1.attn_q.bias                              F32     [1536]                   592462848
+23   blk.1.attn_q.weight                            Q8_0    [1536, 1536]             592468992
+24   blk.1.attn_v.bias                              F32     [256]                    594975744
+25   blk.1.attn_v.weight                            Q8_0    [256, 1536]              594976768
+26   blk.10.attn_norm.weight                        F32     [1536]                   595394560
+27   blk.10.ffn_down.weight                         Q8_0    [1536, 8960]             595400704
+28   blk.10.ffn_gate.weight                         Q8_0    [8960, 1536]             610023424
+29   blk.10.ffn_up.weight                           Q8_0    [8960, 1536]             624646144
+30   blk.10.ffn_norm.weight                         F32     [1536]                   639268864
+31   blk.10.attn_k.bias                             F32     [256]                    639275008
+32   blk.10.attn_k.weight                           Q8_0    [256, 1536]              639276032
+33   blk.10.attn_output.weight                      Q8_0    [1536, 1536]             639693824
+34   blk.10.attn_q.bias                             F32     [1536]                   642200576
+35   blk.10.attn_q.weight                           Q8_0    [1536, 1536]             642206720
+36   blk.10.attn_v.bias                             F32     [256]                    644713472
+37   blk.10.attn_v.weight                           Q8_0    [256, 1536]              644714496
+38   blk.11.attn_norm.weight                        F32     [1536]                   645132288
+39   blk.11.ffn_down.weight                         Q8_0    [1536, 8960]             645138432
+40   blk.11.ffn_gate.weight                         Q8_0    [8960, 1536]             659761152
+41   blk.11.ffn_up.weight                           Q8_0    [8960, 1536]             674383872
+42   blk.11.ffn_norm.weight                         F32     [1536]                   689006592
+43   blk.11.attn_k.bias                             F32     [256]                    689012736
+44   blk.11.attn_k.weight                           Q8_0    [256, 1536]              689013760
+45   blk.11.attn_output.weight                      Q8_0    [1536, 1536]             689431552
+46   blk.11.attn_q.bias                             F32     [1536]                   691938304
+47   blk.11.attn_q.weight                           Q8_0    [1536, 1536]             691944448
+48   blk.11.attn_v.bias                             F32     [256]                    694451200
+49   blk.11.attn_v.weight                           Q8_0    [256, 1536]              694452224
+50   blk.12.attn_norm.weight                        F32     [1536]                   694870016
+51   blk.12.ffn_down.weight                         Q8_0    [1536, 8960]             694876160
+52   blk.12.ffn_gate.weight                         Q8_0    [8960, 1536]             709498880
+53   blk.12.ffn_up.weight                           Q8_0    [8960, 1536]             724121600
+54   blk.12.ffn_norm.weight                         F32     [1536]                   738744320
+55   blk.12.attn_k.bias                             F32     [256]                    738750464
+56   blk.12.attn_k.weight                           Q8_0    [256, 1536]              738751488
+57   blk.12.attn_output.weight                      Q8_0    [1536, 1536]             739169280
+58   blk.12.attn_q.bias                             F32     [1536]                   741676032
+59   blk.12.attn_q.weight                           Q8_0    [1536, 1536]             741682176
+60   blk.12.attn_v.bias                             F32     [256]                    744188928
+61   blk.12.attn_v.weight                           Q8_0    [256, 1536]              744189952
+62   blk.13.attn_norm.weight                        F32     [1536]                   744607744
+63   blk.13.ffn_down.weight                         Q8_0    [1536, 8960]             744613888
+64   blk.13.ffn_gate.weight                         Q8_0    [8960, 1536]             759236608
+65   blk.13.ffn_up.weight                           Q8_0    [8960, 1536]             773859328
+66   blk.13.ffn_norm.weight                         F32     [1536]                   788482048
+67   blk.13.attn_k.bias                             F32     [256]                    788488192
+68   blk.13.attn_k.weight                           Q8_0    [256, 1536]              788489216
+69   blk.13.attn_output.weight                      Q8_0    [1536, 1536]             788907008
+70   blk.13.attn_q.bias                             F32     [1536]                   791413760
+71   blk.13.attn_q.weight                           Q8_0    [1536, 1536]             791419904
+72   blk.13.attn_v.bias                             F32     [256]                    793926656
+73   blk.13.attn_v.weight                           Q8_0    [256, 1536]              793927680
+74   blk.14.attn_norm.weight                        F32     [1536]                   794345472
+75   blk.14.ffn_down.weight                         Q8_0    [1536, 8960]             794351616
+76   blk.14.ffn_gate.weight                         Q8_0    [8960, 1536]             808974336
+77   blk.14.ffn_up.weight                           Q8_0    [8960, 1536]             823597056
+78   blk.14.ffn_norm.weight                         F32     [1536]                   838219776
+79   blk.14.attn_k.bias                             F32     [256]                    838225920
+80   blk.14.attn_k.weight                           Q8_0    [256, 1536]              838226944
+81   blk.14.attn_output.weight                      Q8_0    [1536, 1536]             838644736
+82   blk.14.attn_q.bias                             F32     [1536]                   841151488
+83   blk.14.attn_q.weight                           Q8_0    [1536, 1536]             841157632
+84   blk.14.attn_v.bias                             F32     [256]                    843664384
+85   blk.14.attn_v.weight                           Q8_0    [256, 1536]              843665408
+86   blk.15.attn_norm.weight                        F32     [1536]                   844083200
+87   blk.15.ffn_down.weight                         Q8_0    [1536, 8960]             844089344
+88   blk.15.ffn_gate.weight                         Q8_0    [8960, 1536]             858712064
+89   blk.15.ffn_up.weight                           Q8_0    [8960, 1536]             873334784
+90   blk.15.ffn_norm.weight                         F32     [1536]                   887957504
+91   blk.15.attn_k.bias                             F32     [256]                    887963648
+92   blk.15.attn_k.weight                           Q8_0    [256, 1536]              887964672
+93   blk.15.attn_output.weight                      Q8_0    [1536, 1536]             888382464
+94   blk.15.attn_q.bias                             F32     [1536]                   890889216
+95   blk.15.attn_q.weight                           Q8_0    [1536, 1536]             890895360
+96   blk.15.attn_v.bias                             F32     [256]                    893402112
+97   blk.15.attn_v.weight                           Q8_0    [256, 1536]              893403136
+98   blk.16.attn_norm.weight                        F32     [1536]                   893820928
+99   blk.16.ffn_down.weight                         Q8_0    [1536, 8960]             893827072
+100  blk.16.ffn_gate.weight                         Q8_0    [8960, 1536]             908449792
+101  blk.16.ffn_up.weight                           Q8_0    [8960, 1536]             923072512
+102  blk.16.ffn_norm.weight                         F32     [1536]                   937695232
+103  blk.16.attn_k.bias                             F32     [256]                    937701376
+104  blk.16.attn_k.weight                           Q8_0    [256, 1536]              937702400
+105  blk.16.attn_output.weight                      Q8_0    [1536, 1536]             938120192
+106  blk.16.attn_q.bias                             F32     [1536]                   940626944
+107  blk.16.attn_q.weight                           Q8_0    [1536, 1536]             940633088
+108  blk.16.attn_v.bias                             F32     [256]                    943139840
+109  blk.16.attn_v.weight                           Q8_0    [256, 1536]              943140864
+110  blk.17.attn_norm.weight                        F32     [1536]                   943558656
+111  blk.17.ffn_down.weight                         Q8_0    [1536, 8960]             943564800
+112  blk.17.ffn_gate.weight                         Q8_0    [8960, 1536]             958187520
+113  blk.17.ffn_up.weight                           Q8_0    [8960, 1536]             972810240
+114  blk.17.ffn_norm.weight                         F32     [1536]                   987432960
+115  blk.17.attn_k.bias                             F32     [256]                    987439104
+116  blk.17.attn_k.weight                           Q8_0    [256, 1536]              987440128
+117  blk.17.attn_output.weight                      Q8_0    [1536, 1536]             987857920
+118  blk.17.attn_q.bias                             F32     [1536]                   990364672
+119  blk.17.attn_q.weight                           Q8_0    [1536, 1536]             990370816
+120  blk.17.attn_v.bias                             F32     [256]                    992877568
+121  blk.17.attn_v.weight                           Q8_0    [256, 1536]              992878592
+122  blk.18.attn_norm.weight                        F32     [1536]                   993296384
+123  blk.18.ffn_down.weight                         Q8_0    [1536, 8960]             993302528
+124  blk.18.ffn_gate.weight                         Q8_0    [8960, 1536]             1007925248
+125  blk.18.ffn_up.weight                           Q8_0    [8960, 1536]             1022547968
+126  blk.18.ffn_norm.weight                         F32     [1536]                   1037170688
+127  blk.18.attn_k.bias                             F32     [256]                    1037176832
+128  blk.18.attn_k.weight                           Q8_0    [256, 1536]              1037177856
+129  blk.18.attn_output.weight                      Q8_0    [1536, 1536]             1037595648
+130  blk.18.attn_q.bias                             F32     [1536]                   1040102400
+131  blk.18.attn_q.weight                           Q8_0    [1536, 1536]             1040108544
+132  blk.18.attn_v.bias                             F32     [256]                    1042615296
+133  blk.18.attn_v.weight                           Q8_0    [256, 1536]              1042616320
+134  blk.19.attn_norm.weight                        F32     [1536]                   1043034112
+135  blk.19.ffn_down.weight                         Q8_0    [1536, 8960]             1043040256
+136  blk.19.ffn_gate.weight                         Q8_0    [8960, 1536]             1057662976
+137  blk.19.ffn_up.weight                           Q8_0    [8960, 1536]             1072285696
+138  blk.19.ffn_norm.weight                         F32     [1536]                   1086908416
+139  blk.19.attn_k.bias                             F32     [256]                    1086914560
+140  blk.19.attn_k.weight                           Q8_0    [256, 1536]              1086915584
+141  blk.19.attn_output.weight                      Q8_0    [1536, 1536]             1087333376
+142  blk.19.attn_q.bias                             F32     [1536]                   1089840128
+143  blk.19.attn_q.weight                           Q8_0    [1536, 1536]             1089846272
+144  blk.19.attn_v.bias                             F32     [256]                    1092353024
+145  blk.19.attn_v.weight                           Q8_0    [256, 1536]              1092354048
+146  blk.2.attn_norm.weight                         F32     [1536]                   1092771840
+147  blk.2.ffn_down.weight                          Q8_0    [1536, 8960]             1092777984
+148  blk.2.ffn_gate.weight                          Q8_0    [8960, 1536]             1107400704
+149  blk.2.ffn_up.weight                            Q8_0    [8960, 1536]             1122023424
+150  blk.2.ffn_norm.weight                          F32     [1536]                   1136646144
+151  blk.2.attn_k.bias                              F32     [256]                    1136652288
+152  blk.2.attn_k.weight                            Q8_0    [256, 1536]              1136653312
+153  blk.2.attn_output.weight                       Q8_0    [1536, 1536]             1137071104
+154  blk.2.attn_q.bias                              F32     [1536]                   1139577856
+155  blk.2.attn_q.weight                            Q8_0    [1536, 1536]             1139584000
+156  blk.2.attn_v.bias                              F32     [256]                    1142090752
+157  blk.2.attn_v.weight                            Q8_0    [256, 1536]              1142091776
+158  blk.20.attn_norm.weight                        F32     [1536]                   1142509568
+159  blk.20.ffn_down.weight                         Q8_0    [1536, 8960]             1142515712
+160  blk.20.ffn_gate.weight                         Q8_0    [8960, 1536]             1157138432
+161  blk.20.ffn_up.weight                           Q8_0    [8960, 1536]             1171761152
+162  blk.20.ffn_norm.weight                         F32     [1536]                   1186383872
+163  blk.20.attn_k.bias                             F32     [256]                    1186390016
+164  blk.20.attn_k.weight                           Q8_0    [256, 1536]              1186391040
+165  blk.20.attn_output.weight                      Q8_0    [1536, 1536]             1186808832
+166  blk.20.attn_q.bias                             F32     [1536]                   1189315584
+167  blk.20.attn_q.weight                           Q8_0    [1536, 1536]             1189321728
+168  blk.20.attn_v.bias                             F32     [256]                    1191828480
+169  blk.20.attn_v.weight                           Q8_0    [256, 1536]              1191829504
+170  blk.21.attn_norm.weight                        F32     [1536]                   1192247296
+171  blk.21.ffn_down.weight                         Q8_0    [1536, 8960]             1192253440
+172  blk.21.ffn_gate.weight                         Q8_0    [8960, 1536]             1206876160
+173  blk.21.ffn_up.weight                           Q8_0    [8960, 1536]             1221498880
+174  blk.21.ffn_norm.weight                         F32     [1536]                   1236121600
+175  blk.21.attn_k.bias                             F32     [256]                    1236127744
+176  blk.21.attn_k.weight                           Q8_0    [256, 1536]              1236128768
+177  blk.21.attn_output.weight                      Q8_0    [1536, 1536]             1236546560
+178  blk.21.attn_q.bias                             F32     [1536]                   1239053312
+179  blk.21.attn_q.weight                           Q8_0    [1536, 1536]             1239059456
+180  blk.21.attn_v.bias                             F32     [256]                    1241566208
+181  blk.21.attn_v.weight                           Q8_0    [256, 1536]              1241567232
+182  blk.22.attn_norm.weight                        F32     [1536]                   1241985024
+183  blk.22.ffn_down.weight                         Q8_0    [1536, 8960]             1241991168
+184  blk.22.ffn_gate.weight                         Q8_0    [8960, 1536]             1256613888
+185  blk.22.ffn_up.weight                           Q8_0    [8960, 1536]             1271236608
+186  blk.22.ffn_norm.weight                         F32     [1536]                   1285859328
+187  blk.22.attn_k.bias                             F32     [256]                    1285865472
+188  blk.22.attn_k.weight                           Q8_0    [256, 1536]              1285866496
+189  blk.22.attn_output.weight                      Q8_0    [1536, 1536]             1286284288
+190  blk.22.attn_q.bias                             F32     [1536]                   1288791040
+191  blk.22.attn_q.weight                           Q8_0    [1536, 1536]             1288797184
+192  blk.22.attn_v.bias                             F32     [256]                    1291303936
+193  blk.22.attn_v.weight                           Q8_0    [256, 1536]              1291304960
+194  blk.23.attn_norm.weight                        F32     [1536]                   1291722752
+195  blk.23.ffn_down.weight                         Q8_0    [1536, 8960]             1291728896
+196  blk.23.ffn_gate.weight                         Q8_0    [8960, 1536]             1306351616
+197  blk.23.ffn_up.weight                           Q8_0    [8960, 1536]             1320974336
+198  blk.23.ffn_norm.weight                         F32     [1536]                   1335597056
+199  blk.23.attn_k.bias                             F32     [256]                    1335603200
+200  blk.23.attn_k.weight                           Q8_0    [256, 1536]              1335604224
+201  blk.23.attn_output.weight                      Q8_0    [1536, 1536]             1336022016
+202  blk.23.attn_q.bias                             F32     [1536]                   1338528768
+203  blk.23.attn_q.weight                           Q8_0    [1536, 1536]             1338534912
+204  blk.23.attn_v.bias                             F32     [256]                    1341041664
+205  blk.23.attn_v.weight                           Q8_0    [256, 1536]              1341042688
+206  blk.24.attn_norm.weight                        F32     [1536]                   1341460480
+207  blk.24.ffn_down.weight                         Q8_0    [1536, 8960]             1341466624
+208  blk.24.ffn_gate.weight                         Q8_0    [8960, 1536]             1356089344
+209  blk.24.ffn_up.weight                           Q8_0    [8960, 1536]             1370712064
+210  blk.24.ffn_norm.weight                         F32     [1536]                   1385334784
+211  blk.24.attn_k.bias                             F32     [256]                    1385340928
+212  blk.24.attn_k.weight                           Q8_0    [256, 1536]              1385341952
+213  blk.24.attn_output.weight                      Q8_0    [1536, 1536]             1385759744
+214  blk.24.attn_q.bias                             F32     [1536]                   1388266496
+215  blk.24.attn_q.weight                           Q8_0    [1536, 1536]             1388272640
+216  blk.24.attn_v.bias                             F32     [256]                    1390779392
+217  blk.24.attn_v.weight                           Q8_0    [256, 1536]              1390780416
+218  blk.25.attn_norm.weight                        F32     [1536]                   1391198208
+219  blk.25.ffn_down.weight                         Q8_0    [1536, 8960]             1391204352
+220  blk.25.ffn_gate.weight                         Q8_0    [8960, 1536]             1405827072
+221  blk.25.ffn_up.weight                           Q8_0    [8960, 1536]             1420449792
+222  blk.25.ffn_norm.weight                         F32     [1536]                   1435072512
+223  blk.25.attn_k.bias                             F32     [256]                    1435078656
+224  blk.25.attn_k.weight                           Q8_0    [256, 1536]              1435079680
+225  blk.25.attn_output.weight                      Q8_0    [1536, 1536]             1435497472
+226  blk.25.attn_q.bias                             F32     [1536]                   1438004224
+227  blk.25.attn_q.weight                           Q8_0    [1536, 1536]             1438010368
+228  blk.25.attn_v.bias                             F32     [256]                    1440517120
+229  blk.25.attn_v.weight                           Q8_0    [256, 1536]              1440518144
+230  blk.26.attn_norm.weight                        F32     [1536]                   1440935936
+231  blk.26.ffn_down.weight                         Q8_0    [1536, 8960]             1440942080
+232  blk.26.ffn_gate.weight                         Q8_0    [8960, 1536]             1455564800
+233  blk.26.ffn_up.weight                           Q8_0    [8960, 1536]             1470187520
+234  blk.26.ffn_norm.weight                         F32     [1536]                   1484810240
+235  blk.26.attn_k.bias                             F32     [256]                    1484816384
+236  blk.26.attn_k.weight                           Q8_0    [256, 1536]              1484817408
+237  blk.26.attn_output.weight                      Q8_0    [1536, 1536]             1485235200
+238  blk.26.attn_q.bias                             F32     [1536]                   1487741952
+239  blk.26.attn_q.weight                           Q8_0    [1536, 1536]             1487748096
+240  blk.26.attn_v.bias                             F32     [256]                    1490254848
+241  blk.26.attn_v.weight                           Q8_0    [256, 1536]              1490255872
+242  blk.27.attn_norm.weight                        F32     [1536]                   1490673664
+243  blk.27.ffn_down.weight                         Q8_0    [1536, 8960]             1490679808
+244  blk.27.ffn_gate.weight                         Q8_0    [8960, 1536]             1505302528
+245  blk.27.ffn_up.weight                           Q8_0    [8960, 1536]             1519925248
+246  blk.27.ffn_norm.weight                         F32     [1536]                   1534547968
+247  blk.27.attn_k.bias                             F32     [256]                    1534554112
+248  blk.27.attn_k.weight                           Q8_0    [256, 1536]              1534555136
+249  blk.27.attn_output.weight                      Q8_0    [1536, 1536]             1534972928
+250  blk.27.attn_q.bias                             F32     [1536]                   1537479680
+251  blk.27.attn_q.weight                           Q8_0    [1536, 1536]             1537485824
+252  blk.27.attn_v.bias                             F32     [256]                    1539992576
+253  blk.27.attn_v.weight                           Q8_0    [256, 1536]              1539993600
+254  blk.3.attn_norm.weight                         F32     [1536]                   1540411392
+255  blk.3.ffn_down.weight                          Q8_0    [1536, 8960]             1540417536
+256  blk.3.ffn_gate.weight                          Q8_0    [8960, 1536]             1555040256
+257  blk.3.ffn_up.weight                            Q8_0    [8960, 1536]             1569662976
+258  blk.3.ffn_norm.weight                          F32     [1536]                   1584285696
+259  blk.3.attn_k.bias                              F32     [256]                    1584291840
+260  blk.3.attn_k.weight                            Q8_0    [256, 1536]              1584292864
+261  blk.3.attn_output.weight                       Q8_0    [1536, 1536]             1584710656
+262  blk.3.attn_q.bias                              F32     [1536]                   1587217408
+263  blk.3.attn_q.weight                            Q8_0    [1536, 1536]             1587223552
+264  blk.3.attn_v.bias                              F32     [256]                    1589730304
+265  blk.3.attn_v.weight                            Q8_0    [256, 1536]              1589731328
+266  blk.4.attn_norm.weight                         F32     [1536]                   1590149120
+267  blk.4.ffn_down.weight                          Q8_0    [1536, 8960]             1590155264
+268  blk.4.ffn_gate.weight                          Q8_0    [8960, 1536]             1604777984
+269  blk.4.ffn_up.weight                            Q8_0    [8960, 1536]             1619400704
+270  blk.4.ffn_norm.weight                          F32     [1536]                   1634023424
+271  blk.4.attn_k.bias                              F32     [256]                    1634029568
+272  blk.4.attn_k.weight                            Q8_0    [256, 1536]              1634030592
+273  blk.4.attn_output.weight                       Q8_0    [1536, 1536]             1634448384
+274  blk.4.attn_q.bias                              F32     [1536]                   1636955136
+275  blk.4.attn_q.weight                            Q8_0    [1536, 1536]             1636961280
+276  blk.4.attn_v.bias                              F32     [256]                    1639468032
+277  blk.4.attn_v.weight                            Q8_0    [256, 1536]              1639469056
+278  blk.5.attn_norm.weight                         F32     [1536]                   1639886848
+279  blk.5.ffn_down.weight                          Q8_0    [1536, 8960]             1639892992
+280  blk.5.ffn_gate.weight                          Q8_0    [8960, 1536]             1654515712
+281  blk.5.ffn_up.weight                            Q8_0    [8960, 1536]             1669138432
+282  blk.5.ffn_norm.weight                          F32     [1536]                   1683761152
+283  blk.5.attn_k.bias                              F32     [256]                    1683767296
+284  blk.5.attn_k.weight                            Q8_0    [256, 1536]              1683768320
+285  blk.5.attn_output.weight                       Q8_0    [1536, 1536]             1684186112
+286  blk.5.attn_q.bias                              F32     [1536]                   1686692864
+287  blk.5.attn_q.weight                            Q8_0    [1536, 1536]             1686699008
+288  blk.5.attn_v.bias                              F32     [256]                    1689205760
+289  blk.5.attn_v.weight                            Q8_0    [256, 1536]              1689206784
+290  blk.6.attn_norm.weight                         F32     [1536]                   1689624576
+291  blk.6.ffn_down.weight                          Q8_0    [1536, 8960]             1689630720
+292  blk.6.ffn_gate.weight                          Q8_0    [8960, 1536]             1704253440
+293  blk.6.ffn_up.weight                            Q8_0    [8960, 1536]             1718876160
+294  blk.6.ffn_norm.weight                          F32     [1536]                   1733498880
+295  blk.6.attn_k.bias                              F32     [256]                    1733505024
+296  blk.6.attn_k.weight                            Q8_0    [256, 1536]              1733506048
+297  blk.6.attn_output.weight                       Q8_0    [1536, 1536]             1733923840
+298  blk.6.attn_q.bias                              F32     [1536]                   1736430592
+299  blk.6.attn_q.weight                            Q8_0    [1536, 1536]             1736436736
+300  blk.6.attn_v.bias                              F32     [256]                    1738943488
+301  blk.6.attn_v.weight                            Q8_0    [256, 1536]              1738944512
+302  blk.7.attn_norm.weight                         F32     [1536]                   1739362304
+303  blk.7.ffn_down.weight                          Q8_0    [1536, 8960]             1739368448
+304  blk.7.ffn_gate.weight                          Q8_0    [8960, 1536]             1753991168
+305  blk.7.ffn_up.weight                            Q8_0    [8960, 1536]             1768613888
+306  blk.7.ffn_norm.weight                          F32     [1536]                   1783236608
+307  blk.7.attn_k.bias                              F32     [256]                    1783242752
+308  blk.7.attn_k.weight                            Q8_0    [256, 1536]              1783243776
+309  blk.7.attn_output.weight                       Q8_0    [1536, 1536]             1783661568
+310  blk.7.attn_q.bias                              F32     [1536]                   1786168320
+311  blk.7.attn_q.weight                            Q8_0    [1536, 1536]             1786174464
+312  blk.7.attn_v.bias                              F32     [256]                    1788681216
+313  blk.7.attn_v.weight                            Q8_0    [256, 1536]              1788682240
+314  blk.8.attn_norm.weight                         F32     [1536]                   1789100032
+315  blk.8.ffn_down.weight                          Q8_0    [1536, 8960]             1789106176
+316  blk.8.ffn_gate.weight                          Q8_0    [8960, 1536]             1803728896
+317  blk.8.ffn_up.weight                            Q8_0    [8960, 1536]             1818351616
+318  blk.8.ffn_norm.weight                          F32     [1536]                   1832974336
+319  blk.8.attn_k.bias                              F32     [256]                    1832980480
+320  blk.8.attn_k.weight                            Q8_0    [256, 1536]              1832981504
+321  blk.8.attn_output.weight                       Q8_0    [1536, 1536]             1833399296
+322  blk.8.attn_q.bias                              F32     [1536]                   1835906048
+323  blk.8.attn_q.weight                            Q8_0    [1536, 1536]             1835912192
+324  blk.8.attn_v.bias                              F32     [256]                    1838418944
+325  blk.8.attn_v.weight                            Q8_0    [256, 1536]              1838419968
+326  blk.9.attn_norm.weight                         F32     [1536]                   1838837760
+327  blk.9.ffn_down.weight                          Q8_0    [1536, 8960]             1838843904
+328  blk.9.ffn_gate.weight                          Q8_0    [8960, 1536]             1853466624
+329  blk.9.ffn_up.weight                            Q8_0    [8960, 1536]             1868089344
+330  blk.9.ffn_norm.weight                          F32     [1536]                   1882712064
+331  blk.9.attn_k.bias                              F32     [256]                    1882718208
+332  blk.9.attn_k.weight                            Q8_0    [256, 1536]              1882719232
+333  blk.9.attn_output.weight                       Q8_0    [1536, 1536]             1883137024
+334  blk.9.attn_q.bias                              F32     [1536]                   1885643776
+335  blk.9.attn_q.weight                            Q8_0    [1536, 1536]             1885649920
+336  blk.9.attn_v.bias                              F32     [256]                    1888156672
+337  blk.9.attn_v.weight                            Q8_0    [256, 1536]              1888157696
+338  output_norm.weight                             F32     [1536]                   1888575488
