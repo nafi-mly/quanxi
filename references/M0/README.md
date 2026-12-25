@@ -1,7 +1,6 @@
 # M0 reference — GGUF reader
 
-Minimal, tested reader for header, metadata KV, and tensor directory. Visible from the
-start (option B): read it, understand it, rewrite your own in `crates/` — no copy-paste.
+Minimal, tested reader for header, metadata KV, and tensor directory: read it, understand it, rewrite your own in `crates/` — no copy-paste.
 
 ```
 rustc --edition 2024 -O references/M0/gguf_ref.rs -o /tmp/gguf_ref
