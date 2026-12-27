@@ -18,6 +18,7 @@ Format: `path — owner — purpose — branch(es)`
 - `docs/architecture.md` — system contracts — all branches
 - `docs/requirements.md` — hardware gate — main
 - `docs/style.md` — code style — all branches
+- `docs/hardware.md` — probed hardware — dev, exercise, references
 - `docs/milestones.md` — milestone definitions — dev, exercise, references
 - `docs/next.md` — post-v1 roadmap — main, dev
 

@@ -12,5 +12,8 @@ jobs:
       - run: ./scripts/check-pipeline.sh
       - run: ./scripts/gate-arch.sh
       - run: cargo fmt --all -- --check
+        if: hashFiles('crates/**/Cargo.toml') != ''
       - run: cargo clippy --workspace --all-targets -- -D warnings
+        if: hashFiles('crates/**/Cargo.toml') != ''
       - run: cargo test --workspace
+        if: hashFiles('crates/**/Cargo.toml') != ''

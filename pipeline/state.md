@@ -2,7 +2,7 @@
 
 Current stage: `references`
 Current milestone: `M0`
-Last updated: bootstrap
+Last updated: hardware probe on dev
 
 | Milestone | references | exercise | dev | main | Notes |
 |---|---|---|---|---|---|
