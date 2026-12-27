@@ -1,0 +1,13 @@
+[project]
+name = "quanxi"
+description = "building inference engine (kinda nervous...)"
+upstream = "trymirai/uzu"
+target_model = "qwen2.5-coder-1.5b-instruct-q8_0.gguf"
+
+[pipeline]
+branches = ["references", "exercise", "dev", "main"]
+stages = ["references", "exercise", "dev", "main"]
+
+[hardware]
+# Leave empty. Agent must run scripts/probe-hardware.sh and write docs/hardware.md.
+# Never hardcode machine-specific values here.

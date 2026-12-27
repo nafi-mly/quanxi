@@ -1,0 +1,7 @@
+target/
+models/
+*.gguf
+*.spv
+*.spv.json
+.env
+.DS_Store
