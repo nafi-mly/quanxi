@@ -1,0 +1,11 @@
+[package]
+name = "quanxi-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "qx"
+path = "src/main.rs"
+
+[dependencies]
+quanxi-engine = { path = "../quanxi-engine" }
